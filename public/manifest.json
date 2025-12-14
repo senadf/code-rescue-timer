@@ -1,0 +1,25 @@
+{
+  "name": "RCP Timer - Cronômetro para Ressuscitação",
+  "short_name": "RCP Timer",
+  "description": "Cronômetro profissional para RCP com alertas de ciclo de 2 minutos, controle de medicação e geração de relatório.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["medical", "health", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
