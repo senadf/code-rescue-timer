@@ -56,7 +56,7 @@ export function HandoverModal({ isOpen, report, onClose, onFinalize }: HandoverM
           </div>
 
           <h2 className="text-xl font-bold text-foreground text-center mb-2">
-            Finalizar PCR?
+            Finalizar RCP?
           </h2>
 
           <p className="text-muted-foreground text-center mb-6">
@@ -81,7 +81,7 @@ export function HandoverModal({ isOpen, report, onClose, onFinalize }: HandoverM
                          active:scale-95 transition-transform"
             >
               <StopCircle className="w-5 h-5" />
-              Sim, Finalizar PCR
+              Sim, Finalizar RCP
             </button>
           </div>
         </div>
@@ -137,7 +137,7 @@ export function HandoverModal({ isOpen, report, onClose, onFinalize }: HandoverM
                        active:scale-95 transition-transform"
           >
             <ArrowLeft className="w-5 h-5" />
-            Voltar à PCR
+            Voltar à RCP
           </button>
 
           <button
@@ -147,7 +147,7 @@ export function HandoverModal({ isOpen, report, onClose, onFinalize }: HandoverM
                        active:scale-95 transition-transform"
           >
             <StopCircle className="w-4 h-4" />
-            Finalizar PCR
+            Finalizar RCP
           </button>
         </div>
       </div>

@@ -34,12 +34,12 @@ export function ResetConfirmModal({ isOpen, onConfirm, onCancel }: ResetConfirmM
 
         {/* Title */}
         <h2 className="text-xl font-bold text-foreground text-center mb-2">
-          Reiniciar PCR?
+          Reiniciar RCP?
         </h2>
 
         {/* Message */}
         <p className="text-muted-foreground text-center mb-6">
-          Tem certeza? Isso apagará <strong className="text-destructive">todos os dados</strong> desta PCR.
+          Tem certeza? Isso apagará <strong className="text-destructive">todos os dados</strong> desta RCP.
         </p>
 
         {/* Actions */}
@@ -51,7 +51,7 @@ export function ResetConfirmModal({ isOpen, onConfirm, onCancel }: ResetConfirmM
                        active:scale-95 transition-transform"
           >
             <ArrowLeft className="w-5 h-5" />
-            Voltar à PCR
+            Voltar à RCP
           </button>
 
           <button

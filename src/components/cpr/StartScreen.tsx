@@ -39,7 +39,7 @@ export function StartScreen({ onStart }: StartScreenProps) {
                    glow-red pulse-urgent flex flex-col items-center justify-center gap-2"
       >
         <Heart className="w-10 h-10" />
-        INICIAR PCR
+        INICIAR RCP
       </button>
 
       {/* Optional: Witnessed/Not Witnessed */}

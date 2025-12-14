@@ -110,7 +110,7 @@ export function useCPRState() {
       id: crypto.randomUUID(),
       timestamp: now,
       type: 'start',
-      label: 'PCR Iniciada' + (witnessed !== null ? (witnessed ? ' (Presenciada)' : ' (Não Presenciada)') : ''),
+      label: 'RCP Iniciada' + (witnessed !== null ? (witnessed ? ' (Presenciada)' : ' (Não Presenciada)') : ''),
     };
 
     setState(prev => {
@@ -237,7 +237,7 @@ export function useCPRState() {
     const adrenalineMg = state.adrenalineCount;
 
     let report = `═══════════════════════════════════
-RELATÓRIO DE PCR - PASSAGEM DE CASO
+RELATÓRIO DE RCP - PASSAGEM DE CASO
 ═══════════════════════════════════
 
 📅 Data: ${startDate.toLocaleDateString('pt-BR')}
@@ -248,7 +248,7 @@ RELATÓRIO DE PCR - PASSAGEM DE CASO
 • Ciclos completados: ${state.currentCycle - 1}
 • Choques realizados: ${state.shockCount}
 • Adrenalina total: ${adrenalineMg}mg
-• PCR ${state.wasWitnessed === true ? 'Presenciada' : state.wasWitnessed === false ? 'Não Presenciada' : 'N/A'}
+• RCP ${state.wasWitnessed === true ? 'Presenciada' : state.wasWitnessed === false ? 'Não Presenciada' : 'N/A'}
 
 📋 CRONOLOGIA DOS EVENTOS:
 `;
