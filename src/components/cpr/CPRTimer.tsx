@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { FileText, Square } from 'lucide-react';
+import { FileText, RotateCcw } from 'lucide-react';
 import { useCPRState } from '@/hooks/useCPRState';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { useHaptic } from '@/hooks/useHaptic';
@@ -12,6 +12,7 @@ import { QuickActions } from './QuickActions';
 import { EventLog } from './EventLog';
 import { RhythmCheckModal } from './RhythmCheckModal';
 import { HandoverModal } from './HandoverModal';
+import { ResetConfirmModal } from './ResetConfirmModal';
 
 export function CPRTimer() {
   const {
@@ -21,7 +22,6 @@ export function CPRTimer() {
     administerAdrenaline,
     administerAmiodarone,
     recordProcedure,
-    stopCPR,
     resetCPR,
     generateReport,
     CYCLE_DURATION,
@@ -33,6 +33,7 @@ export function CPRTimer() {
 
   const [showRhythmModal, setShowRhythmModal] = useState(false);
   const [showHandoverModal, setShowHandoverModal] = useState(false);
+  const [showResetModal, setShowResetModal] = useState(false);
 
   // Manage wake lock based on CPR state
   useEffect(() => {
@@ -66,16 +67,26 @@ export function CPRTimer() {
     playSound('success');
   };
 
-  const handleStop = () => {
-    vibrate('medium');
-    stopCPR();
-    stopAlarm();
+  const handleOpenReport = () => {
+    vibrate('light');
     setShowHandoverModal(true);
   };
 
-  const handleReset = () => {
+  const handleOpenReset = () => {
+    vibrate('medium');
+    setShowResetModal(true);
+  };
+
+  const handleFinalize = () => {
+    stopAlarm();
     resetCPR();
     setShowHandoverModal(false);
+  };
+
+  const handleReset = () => {
+    stopAlarm();
+    resetCPR();
+    setShowResetModal(false);
   };
 
   // Show start screen if not active and no previous session
@@ -114,10 +125,10 @@ export function CPRTimer() {
           onAmiodarone={administerAmiodarone}
         />
 
-        {/* Stop/Report Button */}
+        {/* Report and Reset Buttons */}
         <div className="flex gap-2">
           <button
-            onClick={handleStop}
+            onClick={handleOpenReport}
             className="flex-1 h-14 rounded-xl bg-secondary border border-border text-foreground font-semibold
                        flex items-center justify-center gap-2 touch-target
                        active:scale-95 transition-transform"
@@ -125,21 +136,15 @@ export function CPRTimer() {
             <FileText className="w-5 h-5" />
             Relatório
           </button>
-          {state.isActive && (
-            <button
-              onClick={() => {
-                vibrate('heavy');
-                stopCPR();
-                stopAlarm();
-              }}
-              className="h-14 px-6 rounded-xl bg-destructive/20 border border-destructive text-destructive font-semibold
-                         flex items-center justify-center gap-2 touch-target
-                         active:scale-95 transition-transform"
-            >
-              <Square className="w-5 h-5" />
-              Parar
-            </button>
-          )}
+          
+          <button
+            onClick={handleOpenReset}
+            className="h-14 px-5 rounded-xl bg-destructive/20 border border-destructive text-destructive font-semibold
+                       flex items-center justify-center gap-2 touch-target
+                       active:scale-95 transition-transform"
+          >
+            <RotateCcw className="w-5 h-5" />
+          </button>
         </div>
       </div>
 
@@ -156,7 +161,13 @@ export function CPRTimer() {
         isOpen={showHandoverModal}
         report={generateReport()}
         onClose={() => setShowHandoverModal(false)}
-        onReset={handleReset}
+        onFinalize={handleFinalize}
+      />
+
+      <ResetConfirmModal
+        isOpen={showResetModal}
+        onConfirm={handleReset}
+        onCancel={() => setShowResetModal(false)}
       />
     </div>
   );
