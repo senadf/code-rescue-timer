@@ -1,13 +1,18 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { CPRTimer } from '@/components/cpr/CPRTimer';
+import { Helmet } from 'react-helmet-async';
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <>
+      <Helmet>
+        <title>RCP Timer - Cronômetro para Ressuscitação Cardiopulmonar</title>
+        <meta name="description" content="Cronômetro profissional para RCP com alertas de ciclo de 2 minutos, controle de medicação e geração de relatório. Desenvolvido para socorristas." />
+        <meta name="theme-color" content="#000000" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+      </Helmet>
+      <CPRTimer />
+    </>
   );
 };
 
