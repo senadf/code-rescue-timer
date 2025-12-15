@@ -1,4 +1,4 @@
-import { Zap, X, Pause } from 'lucide-react';
+import { Zap, X } from 'lucide-react';
 import { useHaptic } from '@/hooks/useHaptic';
 import { useAudio } from '@/hooks/useAudio';
 import { useEffect, useState, useRef } from 'react';
@@ -58,9 +58,8 @@ export function RhythmCheckModal({ isOpen, onClose }: RhythmCheckModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/95 backdrop-blur-sm animate-fade-in">
       <div className="w-full max-w-sm bg-card border-2 border-emergency-red rounded-2xl p-6 animate-slide-up glow-red">
-        {/* Pause Timer */}
-        <div className="flex items-center justify-center gap-2 mb-4 py-2 px-4 rounded-lg bg-destructive/20 border border-destructive">
-          <Pause className="w-4 h-4 text-destructive" />
+        {/* Pause Timer - simple text, not a button */}
+        <div className="flex items-center justify-center gap-2 mb-4 py-2">
           <span className="text-sm text-destructive font-medium">Massagem pausada:</span>
           <span className="font-mono text-lg text-destructive font-bold tabular-nums">
             {formatPauseTime(pauseTime)}

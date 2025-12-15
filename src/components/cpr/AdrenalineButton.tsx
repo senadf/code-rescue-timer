@@ -54,12 +54,12 @@ export function AdrenalineButton({ lastAdminTime, onAdminister, count }: Adrenal
     <button
       onClick={handleClick}
       className={cn(
-        "relative w-full h-20 rounded-xl font-bold text-lg transition-all duration-200",
-        "flex items-center justify-center gap-3 overflow-hidden touch-target-xl",
+        "relative w-full rounded-xl font-bold text-lg transition-all duration-200",
+        "flex flex-col items-center justify-center overflow-hidden touch-target-xl",
         "active:scale-95",
         isReady 
-          ? "bg-success-green text-foreground pulse-ready" 
-          : "bg-warning-amber/20 text-warning-amber border-2 border-warning-amber"
+          ? "bg-success-green text-foreground h-20" 
+          : "bg-warning-amber/20 text-warning-amber border-2 border-warning-amber h-20"
       )}
     >
       {/* Progress bar for cooldown */}
@@ -84,10 +84,11 @@ export function AdrenalineButton({ lastAdminTime, onAdminister, count }: Adrenal
         </div>
       </div>
 
+      {/* Last adrenaline time - shown below */}
       {isReady && secondsSince !== null && (
-        <div className="absolute right-4 text-sm bg-foreground/20 px-2 py-1 rounded">
-          Liberado há {formatTime(secondsSince)}
-        </div>
+        <span className="relative z-10 text-xs opacity-80 mt-1">
+          Última há {formatTime(secondsSince)}
+        </span>
       )}
     </button>
   );
