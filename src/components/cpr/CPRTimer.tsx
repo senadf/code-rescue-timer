@@ -14,7 +14,6 @@ import { EventLog } from './EventLog';
 import { RhythmCheckModal } from './RhythmCheckModal';
 import { HandoverModal } from './HandoverModal';
 import { ResetConfirmModal } from './ResetConfirmModal';
-import { MetronomeButton } from './MetronomeButton';
 
 export function CPRTimer() {
   const {
@@ -47,6 +46,15 @@ export function CPRTimer() {
       releaseWakeLock();
     }
   }, [state.isActive, requestWakeLock, releaseWakeLock]);
+
+  // Start metronome automatically when CPR is active
+  useEffect(() => {
+    if (state.isActive && !state.isPaused && !metronome.isPlaying) {
+      metronome.start();
+    } else if (!state.isActive || state.isPaused) {
+      // Don't stop during pause - just continue
+    }
+  }, [state.isActive, state.isPaused]);
 
   const handleStart = (witnessed: boolean | null) => {
     startCPR(witnessed);
@@ -104,7 +112,7 @@ export function CPRTimer() {
   return (
     <div className="min-h-screen bg-background flex flex-col p-4 pb-safe-bottom pt-safe-top">
       {/* Total Timer Header */}
-      <TotalTimer elapsed={state.totalElapsed} cycle={state.currentCycle} />
+      <TotalTimer elapsed={state.totalElapsed} cycle={state.currentCycle} shockCount={state.shockCount} />
 
       {/* Main Cycle Timer */}
       <div className="flex-1 flex items-center justify-center py-6">
@@ -114,6 +122,8 @@ export function CPRTimer() {
           onWarning={handleCycleWarning}
           onComplete={handleCycleComplete}
           isActive={state.isActive}
+          isMuted={metronome.isMuted}
+          onToggleMute={metronome.toggleMute}
         />
       </div>
 
@@ -124,15 +134,6 @@ export function CPRTimer() {
           lastAdminTime={state.lastAdrenalineTime}
           onAdminister={administerAdrenaline}
           count={state.adrenalineCount}
-        />
-
-        {/* Metronome */}
-        <MetronomeButton
-          isPlaying={metronome.isPlaying}
-          isMuted={metronome.isMuted}
-          bpm={metronome.bpm}
-          onToggle={metronome.toggle}
-          onToggleMute={metronome.toggleMute}
         />
 
         {/* Quick Actions */}

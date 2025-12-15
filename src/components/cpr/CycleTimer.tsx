@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface CycleTimerProps {
@@ -7,9 +8,11 @@ interface CycleTimerProps {
   onWarning: () => void;
   onComplete: () => void;
   isActive: boolean;
+  isMuted?: boolean;
+  onToggleMute?: () => void;
 }
 
-export function CycleTimer({ timeRemaining, maxTime, onWarning, onComplete, isActive }: CycleTimerProps) {
+export function CycleTimer({ timeRemaining, maxTime, onWarning, onComplete, isActive, isMuted, onToggleMute }: CycleTimerProps) {
   const hasWarned = useRef(false);
   const hasCompleted = useRef(false);
   const lastTimeRef = useRef(timeRemaining);
@@ -76,17 +79,23 @@ export function CycleTimer({ timeRemaining, maxTime, onWarning, onComplete, isAc
           stroke="hsl(var(--muted))"
           strokeWidth="8"
         />
-        {/* Progress circle */}
+        {/* Progress circle with glow effect */}
         <circle
           cx="100"
           cy="100"
           r="90"
           fill="none"
-          className={cn("transition-all duration-300", progressColor)}
+          className={cn(
+            "transition-all duration-300 animate-pulse-glow",
+            progressColor
+          )}
           strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
+          style={{
+            filter: 'drop-shadow(0 0 6px currentColor)',
+          }}
         />
       </svg>
 
@@ -102,6 +111,21 @@ export function CycleTimer({ timeRemaining, maxTime, onWarning, onComplete, isAc
         )}>
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </span>
+        
+        {/* Audio mute toggle icon */}
+        {onToggleMute && (
+          <button
+            onClick={onToggleMute}
+            className="mt-2 p-2 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {isMuted ? (
+              <VolumeX className="w-5 h-5" />
+            ) : (
+              <Volume2 className="w-5 h-5" />
+            )}
+          </button>
+        )}
+        
         {isWarning && !isCritical && (
           <span className="text-warning-amber text-sm font-semibold mt-2 animate-pulse">
             PREPARAR TROCA

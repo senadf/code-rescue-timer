@@ -1,11 +1,12 @@
-import { Clock } from 'lucide-react';
+import { Clock, Zap } from 'lucide-react';
 
 interface TotalTimerProps {
   elapsed: number;
   cycle: number;
+  shockCount: number;
 }
 
-export function TotalTimer({ elapsed, cycle }: TotalTimerProps) {
+export function TotalTimer({ elapsed, cycle, shockCount }: TotalTimerProps) {
   const hours = Math.floor(elapsed / 3600);
   const minutes = Math.floor((elapsed % 3600) / 60);
   const seconds = elapsed % 60;
@@ -20,7 +21,7 @@ export function TotalTimer({ elapsed, cycle }: TotalTimerProps) {
         <Clock className="w-5 h-5 text-muted-foreground" />
         <span className="text-sm text-muted-foreground">Tempo Total</span>
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <span className="font-mono-timer text-2xl text-foreground tabular-nums">
           {timeString}
         </span>
@@ -28,6 +29,12 @@ export function TotalTimer({ elapsed, cycle }: TotalTimerProps) {
           <span className="text-xs text-muted-foreground">Ciclo </span>
           <span className="text-sm font-bold text-foreground">{cycle}</span>
         </div>
+        {shockCount > 0 && (
+          <div className="flex items-center gap-1 px-2 py-1 bg-warning-amber/20 rounded-lg">
+            <Zap className="w-3 h-3 text-warning-amber" />
+            <span className="text-sm font-bold text-warning-amber">{shockCount}</span>
+          </div>
+        )}
       </div>
     </div>
   );
