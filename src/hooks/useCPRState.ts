@@ -9,6 +9,7 @@ export interface CPREvent {
 
 export interface CPRState {
   isActive: boolean;
+  isPaused: boolean; // Paused during rhythm check
   startTime: number | null;
   totalElapsed: number;
   cycleTimeRemaining: number;
@@ -18,6 +19,7 @@ export interface CPRState {
   shockCount: number;
   adrenalineCount: number;
   wasWitnessed: boolean | null;
+  cycleStartTime: number | null; // When current cycle started
 }
 
 const CYCLE_DURATION = 120; // 2 minutes in seconds
@@ -25,6 +27,7 @@ const STORAGE_KEY = 'cpr_timer_state';
 
 const defaultState: CPRState = {
   isActive: false,
+  isPaused: false,
   startTime: null,
   totalElapsed: 0,
   cycleTimeRemaining: CYCLE_DURATION,
@@ -34,6 +37,7 @@ const defaultState: CPRState = {
   shockCount: 0,
   adrenalineCount: 0,
   wasWitnessed: null,
+  cycleStartTime: null,
 };
 
 function loadState(): CPRState {
@@ -41,16 +45,22 @@ function loadState(): CPRState {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved) as CPRState;
-      // Recalculate elapsed time if session was active
-      if (parsed.isActive && parsed.startTime) {
+      // Recalculate elapsed time if session was active and not paused
+      if (parsed.isActive && parsed.startTime && !parsed.isPaused) {
         const now = Date.now();
         const elapsed = Math.floor((now - parsed.startTime) / 1000);
-        const cycleElapsed = elapsed % CYCLE_DURATION;
+        
+        // Calculate cycle time based on cycleStartTime if available
+        let cycleTimeRemaining = parsed.cycleTimeRemaining;
+        if (parsed.cycleStartTime) {
+          const cycleElapsed = Math.floor((now - parsed.cycleStartTime) / 1000);
+          cycleTimeRemaining = Math.max(0, CYCLE_DURATION - cycleElapsed);
+        }
+        
         return {
           ...parsed,
           totalElapsed: elapsed,
-          cycleTimeRemaining: CYCLE_DURATION - (cycleElapsed % CYCLE_DURATION),
-          currentCycle: Math.floor(elapsed / CYCLE_DURATION) + 1,
+          cycleTimeRemaining,
         };
       }
       return parsed;
@@ -75,15 +85,20 @@ export function useCPRState() {
 
   // Update timer every second
   useEffect(() => {
-    if (state.isActive && state.startTime) {
+    if (state.isActive && state.startTime && !state.isPaused) {
       intervalRef.current = window.setInterval(() => {
         setState(prev => {
-          if (!prev.isActive || !prev.startTime) return prev;
+          if (!prev.isActive || !prev.startTime || prev.isPaused) return prev;
 
           const now = Date.now();
           const totalElapsed = Math.floor((now - prev.startTime) / 1000);
-          const cycleElapsed = totalElapsed - (prev.currentCycle - 1) * CYCLE_DURATION;
-          const cycleTimeRemaining = Math.max(0, CYCLE_DURATION - cycleElapsed);
+          
+          // Calculate cycle time based on cycleStartTime
+          let cycleTimeRemaining = prev.cycleTimeRemaining;
+          if (prev.cycleStartTime) {
+            const cycleElapsed = Math.floor((now - prev.cycleStartTime) / 1000);
+            cycleTimeRemaining = Math.max(0, CYCLE_DURATION - cycleElapsed);
+          }
 
           const newState = {
             ...prev,
@@ -102,7 +117,7 @@ export function useCPRState() {
         }
       };
     }
-  }, [state.isActive, state.startTime]);
+  }, [state.isActive, state.startTime, state.isPaused]);
 
   const startCPR = useCallback((witnessed: boolean | null = null) => {
     const now = Date.now();
@@ -117,10 +132,23 @@ export function useCPRState() {
       const newState: CPRState = {
         ...defaultState,
         isActive: true,
+        isPaused: false,
         startTime: now,
+        cycleStartTime: now,
         currentCycle: 1,
         events: [newEvent],
         wasWitnessed: witnessed,
+      };
+      saveState(newState);
+      return newState;
+    });
+  }, []);
+
+  const pauseCycle = useCallback(() => {
+    setState(prev => {
+      const newState: CPRState = {
+        ...prev,
+        isPaused: true,
       };
       saveState(newState);
       return newState;
@@ -142,8 +170,10 @@ export function useCPRState() {
 
       const newState: CPRState = {
         ...prev,
+        isPaused: false,
         currentCycle: prev.currentCycle + 1,
         cycleTimeRemaining: CYCLE_DURATION,
+        cycleStartTime: now, // Reset cycle start time
         events: [...prev.events, newEvent],
         shockCount: wasShock ? prev.shockCount + 1 : prev.shockCount,
       };
@@ -270,6 +300,7 @@ RELATÓRIO DE RCP - PASSAGEM DE CASO
   return {
     state,
     startCPR,
+    pauseCycle,
     endCycle,
     administerAdrenaline,
     administerAmiodarone,

@@ -4,6 +4,7 @@ import { useCPRState } from '@/hooks/useCPRState';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { useHaptic } from '@/hooks/useHaptic';
 import { useAudio } from '@/hooks/useAudio';
+import { useMetronome } from '@/hooks/useMetronome';
 import { StartScreen } from './StartScreen';
 import { CycleTimer } from './CycleTimer';
 import { TotalTimer } from './TotalTimer';
@@ -13,11 +14,13 @@ import { EventLog } from './EventLog';
 import { RhythmCheckModal } from './RhythmCheckModal';
 import { HandoverModal } from './HandoverModal';
 import { ResetConfirmModal } from './ResetConfirmModal';
+import { MetronomeButton } from './MetronomeButton';
 
 export function CPRTimer() {
   const {
     state,
     startCPR,
+    pauseCycle,
     endCycle,
     administerAdrenaline,
     administerAmiodarone,
@@ -30,6 +33,7 @@ export function CPRTimer() {
   const { requestWakeLock, releaseWakeLock } = useWakeLock();
   const { vibrate } = useHaptic();
   const { playSound, startAlarm, stopAlarm } = useAudio();
+  const metronome = useMetronome();
 
   const [showRhythmModal, setShowRhythmModal] = useState(false);
   const [showHandoverModal, setShowHandoverModal] = useState(false);
@@ -55,10 +59,11 @@ export function CPRTimer() {
   }, [playSound, vibrate]);
 
   const handleCycleComplete = useCallback(() => {
+    pauseCycle(); // Pause the cycle timer
     startAlarm();
     vibrate('alarm');
     setShowRhythmModal(true);
-  }, [startAlarm, vibrate]);
+  }, [pauseCycle, startAlarm, vibrate]);
 
   const handleRhythmChoice = (wasShock: boolean) => {
     stopAlarm();
@@ -79,12 +84,14 @@ export function CPRTimer() {
 
   const handleFinalize = () => {
     stopAlarm();
+    metronome.stop();
     resetCPR();
     setShowHandoverModal(false);
   };
 
   const handleReset = () => {
     stopAlarm();
+    metronome.stop();
     resetCPR();
     setShowResetModal(false);
   };
@@ -117,6 +124,15 @@ export function CPRTimer() {
           lastAdminTime={state.lastAdrenalineTime}
           onAdminister={administerAdrenaline}
           count={state.adrenalineCount}
+        />
+
+        {/* Metronome */}
+        <MetronomeButton
+          isPlaying={metronome.isPlaying}
+          isMuted={metronome.isMuted}
+          bpm={metronome.bpm}
+          onToggle={metronome.toggle}
+          onToggleMute={metronome.toggleMute}
         />
 
         {/* Quick Actions */}
