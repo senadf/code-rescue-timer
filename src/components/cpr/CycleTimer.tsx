@@ -86,7 +86,7 @@ export function CycleTimer({ timeRemaining, maxTime, onWarning, onComplete, isAc
           r="90"
           fill="none"
           className={cn(
-            "transition-all duration-300 animate-pulse-glow",
+            "transition-all duration-300",
             progressColor
           )}
           strokeWidth="8"
