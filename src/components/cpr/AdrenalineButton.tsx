@@ -81,13 +81,13 @@ export function AdrenalineButton({ lastAdminTime, onAdminister, count }: Adrenal
           </span>
         </div>
         {count > 0 && (
-          <span className="text-xs opacity-80">
+          <span className="text-xs opacity-80 pl-8">
             {count}mg administrado{count > 1 ? 's' : ''}
           </span>
         )}
         {/* Last adrenaline time - shown below with spacing */}
         {isReady && secondsSince !== null && (
-          <span className="text-xs opacity-80 mt-1">
+          <span className="text-xs opacity-80 mt-1 pl-8">
             Última há {formatTime(secondsSince)}
           </span>
         )}
