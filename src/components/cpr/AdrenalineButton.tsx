@@ -72,14 +72,14 @@ export function AdrenalineButton({ lastAdminTime, onAdminister, count }: Adrenal
         />
       )}
 
-      {/* Icon positioned to the left */}
-      <Syringe className="absolute left-4 z-10 w-6 h-6" />
-      
-      {/* Centered text content */}
+      {/* Centered text content with icon positioned nearby */}
       <div className="relative z-10 flex flex-col items-center text-center">
-        <span>
-          {isReady ? 'ADRENALINA' : `Aguardar ${formatTime(COOLDOWN_SECONDS - (secondsSince || 0))}`}
-        </span>
+        <div className="flex items-center">
+          <Syringe className="w-6 h-6 mr-2" />
+          <span>
+            {isReady ? 'ADRENALINA' : `Aguardar ${formatTime(COOLDOWN_SECONDS - (secondsSince || 0))}`}
+          </span>
+        </div>
         {count > 0 && (
           <span className="text-xs opacity-80">
             {count}mg administrado{count > 1 ? 's' : ''}
