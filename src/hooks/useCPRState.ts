@@ -241,6 +241,19 @@ export function useCPRState() {
     });
   }, []);
 
+  const restartCycle = useCallback(() => {
+    const now = Date.now();
+    setState(prev => {
+      const newState: CPRState = {
+        ...prev,
+        cycleTimeRemaining: CYCLE_DURATION,
+        cycleStartTime: now,
+      };
+      saveState(newState);
+      return newState;
+    });
+  }, []);
+
   const stopCPR = useCallback(() => {
     setState(prev => {
       const newState: CPRState = {
@@ -305,6 +318,7 @@ RELATÓRIO DE RCP - PASSAGEM DE CASO
     administerAdrenaline,
     administerAmiodarone,
     recordProcedure,
+    restartCycle,
     stopCPR,
     resetCPR,
     generateReport,

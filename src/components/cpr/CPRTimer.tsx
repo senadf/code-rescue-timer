@@ -24,6 +24,7 @@ export function CPRTimer() {
     administerAdrenaline,
     administerAmiodarone,
     recordProcedure,
+    restartCycle,
     resetCPR,
     generateReport,
     CYCLE_DURATION,
@@ -124,6 +125,7 @@ export function CPRTimer() {
           isActive={state.isActive}
           isMuted={metronome.isMuted}
           onToggleMute={metronome.toggleMute}
+          onRestartCycle={restartCycle}
         />
       </div>
 
