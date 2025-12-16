@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface CycleTimerProps {
@@ -10,9 +10,10 @@ interface CycleTimerProps {
   isActive: boolean;
   isMuted?: boolean;
   onToggleMute?: () => void;
+  onRestartCycle?: () => void;
 }
 
-export function CycleTimer({ timeRemaining, maxTime, onWarning, onComplete, isActive, isMuted, onToggleMute }: CycleTimerProps) {
+export function CycleTimer({ timeRemaining, maxTime, onWarning, onComplete, isActive, isMuted, onToggleMute, onRestartCycle }: CycleTimerProps) {
   const hasWarned = useRef(false);
   const hasCompleted = useRef(false);
   const lastTimeRef = useRef(timeRemaining);
@@ -101,9 +102,20 @@ export function CycleTimer({ timeRemaining, maxTime, onWarning, onComplete, isAc
 
       {/* Timer Display */}
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-sm text-muted-foreground uppercase tracking-widest mb-1">
-          Ciclo
-        </span>
+        <div className="flex items-center gap-2 mb-1">
+          <span className="text-sm text-muted-foreground uppercase tracking-widest">
+            Ciclo
+          </span>
+          {onRestartCycle && (
+            <button
+              onClick={onRestartCycle}
+              className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+              title="Reiniciar ciclo"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+          )}
+        </div>
         <span className={cn(
           "font-mono-timer text-timer-xl tabular-nums transition-colors duration-200",
           textColor,
