@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 export interface CPREvent {
   id: string;
   timestamp: number;
-  type: 'start' | 'cycle_end' | 'shock' | 'no_shock' | 'adrenaline' | 'amiodarone' | 'iv_access' | 'airway' | 'custom';
+  type: 'start' | 'cycle_end' | 'shock' | 'no_shock' | 'adrenaline' | 'amiodarone' | 'iv_access' | 'airway' | 'hgt' | 'custom';
   label: string;
 }
 
@@ -241,6 +241,24 @@ export function useCPRState() {
     });
   }, []);
 
+  const recordHGT = useCallback((value: number) => {
+    const now = Date.now();
+    setState(prev => {
+      const newEvent: CPREvent = {
+        id: crypto.randomUUID(),
+        timestamp: now,
+        type: 'hgt',
+        label: `HGT: ${value} mg/dL`,
+      };
+      const newState: CPRState = {
+        ...prev,
+        events: [...prev.events, newEvent],
+      };
+      saveState(newState);
+      return newState;
+    });
+  }, []);
+
   const restartCycle = useCallback(() => {
     const now = Date.now();
     setState(prev => {
@@ -318,6 +336,7 @@ RELATÓRIO DE RCP - PASSAGEM DE CASO
     administerAdrenaline,
     administerAmiodarone,
     recordProcedure,
+    recordHGT,
     restartCycle,
     stopCPR,
     resetCPR,
