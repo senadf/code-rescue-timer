@@ -7,7 +7,8 @@ import {
   Pill, 
   Activity, 
   Wind,
-  Clock
+  Clock,
+  Droplets
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -25,6 +26,7 @@ const eventIcons: Record<CPREvent['type'], React.ReactNode> = {
   amiodarone: <Pill className="w-4 h-4" />,
   iv_access: <Activity className="w-4 h-4" />,
   airway: <Wind className="w-4 h-4" />,
+  hgt: <Droplets className="w-4 h-4" />,
   custom: <Clock className="w-4 h-4" />,
 };
 
@@ -37,6 +39,7 @@ const eventColors: Record<CPREvent['type'], string> = {
   amiodarone: 'text-adrenaline-purple bg-adrenaline-purple/20',
   iv_access: 'text-cycle-cyan bg-cycle-cyan/20',
   airway: 'text-cycle-cyan bg-cycle-cyan/20',
+  hgt: 'text-warning-amber bg-warning-amber/20',
   custom: 'text-muted-foreground bg-muted',
 };
 

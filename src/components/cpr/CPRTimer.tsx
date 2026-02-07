@@ -24,6 +24,7 @@ export function CPRTimer() {
     administerAdrenaline,
     administerAmiodarone,
     recordProcedure,
+    recordHGT,
     restartCycle,
     resetCPR,
     generateReport,
@@ -142,6 +143,7 @@ export function CPRTimer() {
         <QuickActions
           onProcedure={recordProcedure}
           onAmiodarone={administerAmiodarone}
+          onHGT={recordHGT}
         />
 
         {/* Report and Reset Buttons */}
