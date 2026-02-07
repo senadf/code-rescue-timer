@@ -92,19 +92,6 @@ export function QuickActions({ onProcedure, onAmiodarone, onHGT }: QuickActionsP
           </span>
         </button>
 
-        {/* Amiodarone */}
-        <button
-          onClick={() => handleAction(() => onAmiodarone(300))}
-          className={cn(
-            "h-16 rounded-xl flex flex-col items-center justify-center gap-1 transition-all",
-            "text-sm font-semibold touch-target active:scale-95",
-            "bg-adrenaline-purple/20 text-adrenaline-purple border border-adrenaline-purple"
-          )}
-        >
-          <Pill className="w-5 h-5" />
-          <span className="text-xs">Amiodarona</span>
-        </button>
-
         {/* HGT */}
         <button
           onClick={() => handleAction(() => {
@@ -123,6 +110,19 @@ export function QuickActions({ onProcedure, onAmiodarone, onHGT }: QuickActionsP
           <span className="text-xs">
             {lastHGT !== null ? `${lastHGT}` : 'HGT'}
           </span>
+        </button>
+
+        {/* Amiodarone */}
+        <button
+          onClick={() => handleAction(() => onAmiodarone(300))}
+          className={cn(
+            "h-16 rounded-xl flex flex-col items-center justify-center gap-1 transition-all",
+            "text-sm font-semibold touch-target active:scale-95",
+            "bg-adrenaline-purple/20 text-adrenaline-purple border border-adrenaline-purple"
+          )}
+        >
+          <Pill className="w-5 h-5" />
+          <span className="text-xs">Amiodarona</span>
         </button>
       </div>
 
